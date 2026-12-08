@@ -3,7 +3,7 @@
 # psql reads PGHOST/PGPORT/PGUSER from your environment if your server is not the local default.
 DB ?= olist_cohort_retention_funnel
 
-.PHONY: help setup config download load build check pipeline findings test lint format clean
+.PHONY: help setup config download load build check pipeline findings charts lab test lint format clean
 
 help:  ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -30,6 +30,12 @@ pipeline: download load build check  ## Run the whole pipeline end to end
 
 findings:  ## Print the answers to the README questions (pure SQL via psql)
 	psql -d $(DB) -X -q -v ON_ERROR_STOP=1 -f sql/analysis/findings.sql
+
+charts:  ## Execute the notebook top to bottom and refresh docs/charts/*.png
+	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/cohort_funnel_charts.ipynb
+
+lab:  ## Open JupyterLab to explore the notebook
+	uv run jupyter lab notebooks/cohort_funnel_charts.ipynb
 
 test:  ## Run the tests (database tests use a throwaway test database)
 	uv run pytest

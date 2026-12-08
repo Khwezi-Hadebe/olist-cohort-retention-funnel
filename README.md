@@ -16,7 +16,7 @@ Online retailers spend heavily to win a first order, but profit usually comes fr
 - [x] Project skeleton, tooling and configuration
 - [x] Download the Olist CSVs and load them into PostgreSQL, with staging models and data-quality checks
 - [x] Cohort retention and funnel models in SQL, tested against a hand-built fixture dataset
-- [ ] Notebook with charts
+- [x] Notebook with charts (`notebooks/cohort_funnel_charts.ipynb`), saved to `docs/charts/`
 - [ ] Findings, final README and next steps
 
 ## Data
@@ -32,6 +32,7 @@ make setup      # creates .venv with Python 3.12 and the pinned dependencies
 cp .env.example .env   # optional: only needed if your Postgres is not on localhost:5432 as your OS user
 make pipeline   # download -> load -> build -> check
 make findings   # prints the answers, straight from SQL
+make charts     # runs the notebook and refreshes docs/charts/*.png
 make test
 ```
 
@@ -44,3 +45,8 @@ The pipeline creates one database, `olist_cohort_retention_funnel`, with three s
 | `analytics` | `sql/models/20_...` to `40_funnel.sql`     | Cohort retention matrix and summary, repeat purchases, order funnel and funnel by segment |
 
 The tests create and drop a second database, `olist_cohort_retention_funnel_test`.
+
+## Charts
+
+![Order funnel](docs/charts/order_funnel.png)
+![Retention heatmap](docs/charts/retention_heatmap.png)
