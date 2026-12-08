@@ -14,17 +14,31 @@ Online retailers spend heavily to win a first order, but profit usually comes fr
 ## Plan
 
 - [x] Project skeleton, tooling and configuration
-- [ ] Download the Olist CSVs and load them into PostgreSQL
+- [x] Download the Olist CSVs and load them into PostgreSQL, with staging models and data-quality checks
 - [ ] Cohort retention and funnel models in SQL
-- [ ] Notebook with charts, plus tests on a small fixture dataset
+- [ ] Notebook with charts
 - [ ] Findings, final README and next steps
+
+## Data
+
+The [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (CC BY-NC-SA 4.0): about 99,000 orders placed between September 2016 and October 2018. Kaggle needs a login to download, so `make download` fetches the same eight CSVs from a public GitHub mirror and checks each one against a pinned SHA-256, so a changed file is caught before it reaches the database.
 
 ## Running it so far
 
-Requirements: [uv](https://docs.astral.sh/uv/) and a local PostgreSQL server.
+Requirements: [uv](https://docs.astral.sh/uv/) and a local PostgreSQL server (I use Postgres.app, version 17).
 
 ```bash
-make setup    # creates .venv with Python 3.12 and the pinned dependencies
-make config   # prints the database and paths the project will use
+make setup      # creates .venv with Python 3.12 and the pinned dependencies
+cp .env.example .env   # optional: only needed if your Postgres is not on localhost:5432 as your OS user
+make pipeline   # download -> load -> build -> check
 make test
 ```
+
+The pipeline creates one database, `olist_cohort_retention_funnel`, with two schemas so far:
+
+| Schema    | Built by                              | What is in it                                                        |
+|-----------|---------------------------------------|----------------------------------------------------------------------|
+| `raw`     | `sql/raw/00_create_raw_tables.sql`    | The eight CSVs as loaded, columns named as in the source             |
+| `staging` | `sql/models/10_staging.sql`           | One clean row per order in `staging.orders`, plus the quality checks |
+
+The tests create and drop a second database, `olist_cohort_retention_funnel_test`.

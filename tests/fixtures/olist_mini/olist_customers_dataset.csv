@@ -1,0 +1,9 @@
+"customer_id","customer_unique_id","customer_zip_code_prefix","customer_city","customer_state"
+c1a,U1,01000,sao paulo,SP
+c1b,U1,01000,sao paulo,SP
+c1c,U1,01000,sao paulo,SP
+c2a,U2,20000,rio de janeiro,RJ
+c2b,U2,20000,rio de janeiro,RJ
+c3,U3,40000,salvador,BA
+c4,U4,90000,porto alegre,RS
+c5,U5,69000,manaus,AM
