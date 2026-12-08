@@ -113,7 +113,7 @@ def funnel_chart(funnel: pd.DataFrame) -> Figure:
     _subtitle(
         fig,
         f"Largest step loss before repurchase: {previous} to {loss_row['stage']}, "
-        f"{int(loss_row['lost_at_step']):,} orders. Orders placed Jan 2017 to May 2018.",
+        f"{int(loss_row['lost_at_step']):,} orders. Orders placed Jan 2017 to early Jun 2018.",
     )
     return fig
 
