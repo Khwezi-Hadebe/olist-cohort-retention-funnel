@@ -1,6 +1,9 @@
 # Olist Cohort Retention and Funnel Analysis: common commands. Run `make help` for the list.
 
-.PHONY: help setup config download load build check pipeline test lint format clean
+# psql reads PGHOST/PGPORT/PGUSER from your environment if your server is not the local default.
+DB ?= olist_cohort_retention_funnel
+
+.PHONY: help setup config download load build check pipeline findings test lint format clean
 
 help:  ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -24,6 +27,9 @@ check:  ## Run the data-quality checks (fails on any error-level rule)
 	uv run olist check
 
 pipeline: download load build check  ## Run the whole pipeline end to end
+
+findings:  ## Print the answers to the README questions (pure SQL via psql)
+	psql -d $(DB) -X -q -v ON_ERROR_STOP=1 -f sql/analysis/findings.sql
 
 test:  ## Run the tests (database tests use a throwaway test database)
 	uv run pytest

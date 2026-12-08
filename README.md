@@ -15,7 +15,7 @@ Online retailers spend heavily to win a first order, but profit usually comes fr
 
 - [x] Project skeleton, tooling and configuration
 - [x] Download the Olist CSVs and load them into PostgreSQL, with staging models and data-quality checks
-- [ ] Cohort retention and funnel models in SQL
+- [x] Cohort retention and funnel models in SQL, tested against a hand-built fixture dataset
 - [ ] Notebook with charts
 - [ ] Findings, final README and next steps
 
@@ -31,14 +31,16 @@ Requirements: [uv](https://docs.astral.sh/uv/) and a local PostgreSQL server (I 
 make setup      # creates .venv with Python 3.12 and the pinned dependencies
 cp .env.example .env   # optional: only needed if your Postgres is not on localhost:5432 as your OS user
 make pipeline   # download -> load -> build -> check
+make findings   # prints the answers, straight from SQL
 make test
 ```
 
-The pipeline creates one database, `olist_cohort_retention_funnel`, with two schemas so far:
+The pipeline creates one database, `olist_cohort_retention_funnel`, with three schemas:
 
-| Schema    | Built by                              | What is in it                                                        |
-|-----------|---------------------------------------|----------------------------------------------------------------------|
-| `raw`     | `sql/raw/00_create_raw_tables.sql`    | The eight CSVs as loaded, columns named as in the source             |
-| `staging` | `sql/models/10_staging.sql`           | One clean row per order in `staging.orders`, plus the quality checks |
+| Schema      | Built by                                   | What is in it                                                          |
+|-------------|--------------------------------------------|------------------------------------------------------------------------|
+| `raw`       | `sql/raw/00_create_raw_tables.sql`         | The eight CSVs as loaded, columns named as in the source               |
+| `staging`   | `sql/models/10_staging.sql`                | One clean row per order in `staging.orders`, plus the quality checks   |
+| `analytics` | `sql/models/20_...` to `40_funnel.sql`     | Cohort retention matrix and summary, repeat purchases, order funnel and funnel by segment |
 
 The tests create and drop a second database, `olist_cohort_retention_funnel_test`.

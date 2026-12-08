@@ -90,3 +90,4 @@ LEFT JOIN staging.order_reviews AS rev USING (order_id);
 
 ALTER TABLE staging.orders ADD PRIMARY KEY (order_id);
 CREATE INDEX ON staging.orders (customer_id, purchased_at);
+ANALYZE staging.orders;
