@@ -1,0 +1,38 @@
+[project]
+name = "olist-funnel"
+version = "0.1.0"
+description = "Monthly retention cohorts and an order funnel for the Olist e-commerce dataset, built in PostgreSQL SQL"
+readme = "README.md"
+authors = [{ name = "Ziyanda Hadebe" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx==0.29.0",
+    "psycopg[binary]==3.3.9",
+    "python-dotenv==1.2.4",
+]
+
+[project.scripts]
+olist = "olist_funnel.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "db: needs a local PostgreSQL server (skipped automatically if none is reachable)",
+]
